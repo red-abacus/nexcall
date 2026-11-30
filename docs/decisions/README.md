@@ -6,6 +6,8 @@ contracts. Both link back here for current decision status.
 
 ## Records
 
+- [SUB-026 tenant billing and minute mix](2026-11-18-subscriptions-and-call-limits.md#sub-026-tenant-billing-display-minute-mix-and-combined-top-ups) covers allocation, invoice display, combined top-ups and transfer overage.
+
 - [SUB-025 forced unassignment and tenant history](2026-11-18-subscriptions-and-call-limits.md#sub-025-forced-unassignment-and-tenant-history) documents immediate access removal and administrator-visible assignment events.
 
 - [SETTINGS-001 usage and Settings table contracts](2026-11-26-settings-usage.md) records signed usage balances, inventory and classifier paging, and preset ownership.

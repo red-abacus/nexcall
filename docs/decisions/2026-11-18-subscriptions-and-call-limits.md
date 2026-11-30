@@ -679,3 +679,13 @@ Record assignment, unassignment request and unassignment completion from rollout
 Source: the user's November 27 subscription requirements and follow-up on paid balances, call admission, event scope and access. Technical choices include an optional request reason, tenant-specific cursor pagination and recording each event in the same transaction as its change. [Client contract](../../apps/api/docs/api/subscriptions-web-handoff.md#tenant-subscription-history).
 
 API master includes SUB-025 in `64bd87e`. The MySQL-enabled build passed locally with 1,346 tests passed and one skipped. Production verification is pending.
+
+### SUB-026 Tenant billing display, minute mix and combined top-ups
+
+**2026-11-30 · Agreed handoff and explicit transfer policy · Implemented in checkout.** On a new hybrid assignment, paid AI and operator minutes share a percentage budget, with the package amounts as opposing maxima. Each quantity rounds down. Technical default when both quantities are omitted is a 50% mix. Existing assignment snapshots keep their purchased terms. Trial grants remain separate. The user explicitly reaffirmed SUB-024: connected human transfers may overdraw operator minutes, including during a valid trial. No positive operator reserve is required.
+
+The platform administrator can invoice both resources together for the current paid allowance period. Only one top-up invoice may be open. Full confirmation grants each allocation once, including explicit confirmation of a free invoice without a payment record. Tenant summaries and invoice history identify the package from its assignment snapshot. The display consumes authoritative signed balances.
+
+Sources: tenant billing display and manual top-up handoffs, the user's allocation examples, and the November 30 transfer-overage confirmation. [API handoff](../../apps/api/docs/api/subscriptions-web-handoff.md#create-a-combined-minute-top-up).
+
+API master includes SUB-026 in `97b75c6`. Billing errors expose a short machine-readable code alongside the translation key. The local MySQL-enabled build passed with 1,367 tests passed and one skipped. Production verification is pending.

@@ -689,3 +689,11 @@ The platform administrator can invoice both resources together for the current p
 Sources: tenant billing display and manual top-up handoffs, the user's allocation examples, and the November 30 transfer-overage confirmation. [API handoff](../../apps/api/docs/api/subscriptions-web-handoff.md#create-a-combined-minute-top-up).
 
 API master includes SUB-026 in `97b75c6`. Billing errors expose a short machine-readable code alongside the translation key. The local MySQL-enabled build passed with 1,367 tests passed and one skipped. Production verification is pending.
+
+The assignment percentage rule in SUB-026 is superseded by SUB-027.
+
+### SUB-027 Fixed allowances on package assignment
+
+**2026-12-03 · Agreed requirement · Pushed to API master in `2f1e3b7`.** The fixed-package assignment handoff dated 1 December replaces the shared percentage budget for new assignments. Every published package supplies its full configured AI and operator allowances. Clients may omit both minute fields or send both exact integer quantities. The assigned snapshot supplies the paid allowances for activation and later periods. Existing snapshots retain their recorded allocation. Trial grants, purchased minutes and human transfer overage continue under their existing rules.
+
+Source: the supplied fixed-package assignment handoff and the request to implement it. See the [API assignment contract](../../apps/api/docs/api/subscriptions-web-handoff.md#2-assign-the-package-and-price-to-a-tenant). Deployment is pending. The local MySQL-enabled API build passed with 1,396 tests passed and 1 skipped.

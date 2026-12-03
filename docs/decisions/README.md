@@ -8,6 +8,8 @@ contracts. Both link back here for current decision status.
 
 - [LEGAL-001 legal document publication and preview](2026-11-30-legal-documents.md) records the implemented API, case-sensitive paths and deferred acceptance decisions.
 
+- [SUB-027 fixed allowances on package assignment](2026-11-18-subscriptions-and-call-limits.md#sub-027-fixed-allowances-on-package-assignment) replaces percentage allocation for new assignments.
+
 - [SUB-026 tenant billing and minute mix](2026-11-18-subscriptions-and-call-limits.md#sub-026-tenant-billing-display-minute-mix-and-combined-top-ups) covers allocation, invoice display, combined top-ups and transfer overage.
 
 - [SUB-025 forced unassignment and tenant history](2026-11-18-subscriptions-and-call-limits.md#sub-025-forced-unassignment-and-tenant-history) documents immediate access removal and administrator-visible assignment events.

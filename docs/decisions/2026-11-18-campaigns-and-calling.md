@@ -160,6 +160,9 @@ task placeholder rendering and legacy voice/script compatibility. Reusable prese
 `/api/settings/scripts`; applying one copies its text into a campaign. Editing/deleting the
 preset does not rewrite prior campaigns. Collections retains its RPC/MESSAGE assignment contract.
 This extends the original CALL-script design in CRM-005.
+See [CALL-028](#call-028-dynamic-fields-api-cutover) for the new placeholder contract.
+[CALL-030](#call-030-one-script-per-campaign) supersedes separate Collections script assignments
+in the API checkout.
 
 Sources: [shared guide plan](../../apps/api/docs/superpowers/plans/2026-11-10-shared-cold-calling-guide.md),
 [preset contract](../../apps/api/docs/api/settings-scripts-web-handoff.md).
@@ -366,6 +369,83 @@ The MySQL-enabled API build passed with 1,403 tests passing and one optional liv
 **2026-11-27 · Explicit user requirement · Pushed to API master in `82bceba`.** An administrator may remove an outbound recipient while its task is To Do and has no call history. This extends CALL-026 recipient management during an active campaign. The rule covers individual and bulk removals in Collections and Cold Calling.
 
 **Technical choices.** Derive eligibility from task status and persisted call evidence. Count callbacks and pending submissions. Exclude outbound submissions explicitly cancelled before dial or confirmed never created. Check the selection under the existing campaign and task locks before soft deletion. Expose `removable` in the task list for the web client. See the [integration contract](../../apps/api/docs/api/call-task-updates-and-cold-calling-guide-web-handoff.md#remove-a-recipient-from-an-outbound-campaign). Deployment and client integration are pending.
+
+### CALL-028 Dynamic fields API cutover
+
+**2026-12-16 · Explicit user decision · Implemented in the API checkout.** The user clarified during review of
+`dynamic-fields-key-value-backend-handoff.md` that backward compatibility is unnecessary for
+this API change. This supersedes the compatibility window proposed in the handoff.
+
+The [API contract](../../apps/api/docs/api/universal-campaign-script.md) replaces array declarations
+and split key and value properties with a string map called `dynamicFields`. The dedicated
+task route requires the same wrapper. Clients must update their payloads at cutover.
+
+Stored data migration remains separate. Preserve task overrides and completed call history.
+[CALL-031](#call-031-start-fresh-with-universal-scripts) removes the need to convert
+[existing provider expressions](../../apps/api/docs/api/vapi-voice-agent-handoff.md).
+See [CALL-031](#call-031-start-fresh-with-universal-scripts) for verification and rollout.
+
+### CALL-029 Shared scripting across campaign types
+
+**2026-12-16 · Explicit user decision · Implemented in the API checkout.** During review of
+`dynamic-fields-key-value-backend-handoff.md`, the user requested uniform script features
+across campaign types and declined extra Collections fallbacks beyond the handoff.
+Automatic contact fallback is limited to `firstName`, `lastName`, `name`, `email`, `position`,
+`accountName` and `leadStatus`. Do not automatically read `balance`, `issuer`,
+`issuerAccountId` or `externalAccountId` from a task for substitution.
+
+The handoff retained the [CALL and RPC/MESSAGE distinction](#call-011-shared-guide-and-reusable-script-snapshots).
+[CALL-030](#call-030-one-script-per-campaign) resolves the structure question.
+[AGENT-015](2026-11-22-shared-agent-configuration.md#agent-015-inbound-script-defaults)
+defines resolution before an inbound caller is known.
+
+### CALL-030 One script per campaign
+
+**2026-12-16 · Explicit user decision · Implemented in the API checkout.** In the discussion of
+`dynamic-fields-key-value-backend-handoff.md`, the user chose Option A, one universal script
+per Cold Calling, Collections or Inbound Agent campaign. Each script supports an opening,
+instructions, handover conditions and dynamic fields. Collections describes both conversation
+scenarios in the instructions. This replaces the separate CALL, RPC and MESSAGE script types
+in the handoff and the assignment model in [CALL-011](#call-011-shared-guide-and-reusable-script-snapshots).
+
+Keep campaign-owned copies of presets and the [seven contact fallbacks](#call-029-shared-scripting-across-campaign-types).
+The decision does not change available calling modes, permissions or transfer routing.
+[AGENT-015](2026-11-22-shared-agent-configuration.md#agent-015-inbound-script-defaults)
+settles inbound defaults. [CALL-031](#call-031-start-fresh-with-universal-scripts) resolves
+the Collections migration question. See the [API contract](../../apps/api/docs/api/universal-campaign-script.md).
+
+**Technical choices.** Replace the script and map under the campaign edit lock. Keep
+retired task overrides dormant until the same key is declared again. A separate CSV
+column such as `dynamicFields.firstName` distinguishes an override from recipient data.
+Recheck missing references at call admission and snapshot the template and effective
+values for started calls. Script edits affect future calls only.
+
+### CALL-031 Start fresh with universal scripts
+
+**2026-12-16 · Explicit user decision · Implemented in the API checkout.** Asked whether to preserve existing
+campaign scripts and presets when adopting [CALL-030](#call-030-one-script-per-campaign),
+the user chose to start fresh. This supersedes the script and preset conversion proposal
+in the review of `dynamic-fields-key-value-backend-handoff.md`. Skip legacy template and
+declaration imports, including the proposed merge of Collections RPC and MESSAGE texts.
+
+The scope is campaign scripts and presets. Preserve campaign records, tasks, task overrides,
+call snapshots and CRM history. No physical deletion or change to live agents was requested.
+The user also explicitly requested recreating the 16 protected built-ins from
+[AGENT-014](2026-11-22-shared-agent-configuration.md#agent-014-creation-time-call-presets-and-campaign-authored-instructions)
+in the new format. The catalog retains two languages, four purposes, two directions and
+[SETTINGS-001](2026-11-26-settings-usage.md) tenant visibility.
+
+**Technical choices.** [Migration 053](../../apps/api/src/main/resources/db/changelog/053-universal-scripts.xml)
+separates the new preset catalog and campaign script fields from historical data.
+Existing assignments, guides, voice settings or inbound campaigns trigger
+`scriptResetRequired`. Pause and resave affected campaigns before accepting new calls.
+The [cutover guide](../../apps/api/docs/api/universal-campaign-script.md#starting-fresh)
+describes the required checks. Timing, client integration and deployment remain open.
+
+**Local verification on 2026-12-16.** The MySQL-enabled API suite and Boot JAR build
+passed with 1,407 tests passing and the optional Vapi voice catalog live test skipped.
+A separate run of 79 campaign and migration checks passed, including the additional HTTP
+test for an incomplete inbound draft. No production migration or live provider action was performed.
 
 ### DASH-001 Collections dashboard reports both call directions
 

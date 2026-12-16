@@ -63,6 +63,9 @@ Null schedule means 24/7 while active; configured windows use an IANA zone, incl
 and exclusive closing. New agents default recording off. Archive idle agents asynchronously,
 retain their interaction history, and preserve existing task/CRM attribution.
 
+[AGENT-015](2026-11-22-shared-agent-configuration.md#agent-015-inbound-script-defaults) adds
+an exception in the API checkout for paused drafts with missing script values. Provisioning waits for complete text.
+
 Sources: [agent API guide](../../apps/api/docs/inbound-agents-api.md),
 [agent service](../../apps/api/src/main/java/com/nexcall/monolith/modules/customers/services/InboundAgentService.java),
 [web handoff](../../apps/api/docs/api/inbound-agent-web-handoff.md).

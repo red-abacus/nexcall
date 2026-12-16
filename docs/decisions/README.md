@@ -6,6 +6,16 @@ contracts. Both link back here for current decision status.
 
 ## Records
 
+- [CALL-031 Start fresh with universal scripts](2026-11-18-campaigns-and-calling.md#call-031-start-fresh-with-universal-scripts) records the API reset flag and recreation of all 16 protected presets. Deployment is pending.
+
+- [AGENT-015 Inbound script defaults](2026-11-22-shared-agent-configuration.md#agent-015-inbound-script-defaults) allows incomplete paused drafts and requires campaign defaults for every used token before activation and provisioning in the API checkout.
+
+- [CALL-030 One script per campaign](2026-11-18-campaigns-and-calling.md#call-030-one-script-per-campaign) replaces separate CALL, RPC and MESSAGE assignments in the API checkout.
+
+- [CALL-029 Shared scripting across campaign types](2026-11-18-campaigns-and-calling.md#call-029-shared-scripting-across-campaign-types) limits automatic contact fallbacks to the seven in the handoff.
+
+- [CALL-028 Dynamic fields API cutover](2026-11-18-campaigns-and-calling.md#call-028-dynamic-fields-api-cutover) replaces the old API request and response fields with string maps.
+
 - [LEGAL-001 legal document publication and preview](2026-11-30-legal-documents.md) records the implemented API, case-sensitive paths and deferred acceptance decisions.
 
 - [SUB-027 fixed allowances on package assignment](2026-11-18-subscriptions-and-call-limits.md#sub-027-fixed-allowances-on-package-assignment) replaces percentage allocation for new assignments.

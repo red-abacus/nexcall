@@ -809,3 +809,30 @@ This replaces the automatic foundation, industry, purpose and direction prompt p
 Source: the supplied presets backend contract and the user's clarifications on 2026-11-26. The user superseded the handoff’s industry requirement and confirmed AGENT-013 scripted destinations for inbound ROUTING. The Romanian and English inbound routing presets should illustrate separate billing and appointment destinations and ask for clarification when the caller’s intent is unclear. The user edits the copied script or supplies the actual numbers. Retain the general transfer number for ordinary human handover. The initial implementation resolved inbound static fields. The user superseded that approach on 2026-11-26. Inbound presets use manual editing markers. Users replace or remove them in the copied script before saving. NexCall derives allowed destinations directly from final instructions. Only outbound supports per-recipient substitution. Migration 049 installs the catalog. The [preset integration handoff](../../apps/api/docs/api/settings-scripts-web-handoff.md) documents the paged picker response and creation payloads. Local MySQL tests verified repeatable installation of exactly 16 presets and persistence of the editable routing configuration through provisioning. The full API build passed (1,338 tests passed, one live voice-preview test skipped). Deployment and client integration are pending.
 
 [SETTINGS-001](2026-11-26-settings-usage.md) sets tenant preset visibility to tenant-owned records plus the 16 built-ins.
+
+[CALL-030](2026-11-18-campaigns-and-calling.md#call-030-one-script-per-campaign) selects a shared
+script format for all campaign types.
+[CALL-031](2026-11-18-campaigns-and-calling.md#call-031-start-fresh-with-universal-scripts)
+replaces the original catalog with 16 freshly seeded presets.
+[AGENT-015](#agent-015-inbound-script-defaults) supersedes the finished-text requirement at save time.
+
+### AGENT-015 Inbound script defaults
+
+**2026-12-16 · Explicit user decision · Implemented in the API checkout.** During the review of
+`dynamic-fields-key-value-backend-handoff.md`, the user approved applying the
+[shared script](2026-11-18-campaigns-and-calling.md#call-030-one-script-per-campaign)
+and preset features to inbound agents. This replaces the handoff's inbound exclusion and
+the manual-only authoring rule in [AGENT-014](#agent-014-creation-time-call-presets-and-campaign-authored-instructions).
+
+An inbound agent is provisioned before the caller is known. Resolve the opening, instructions
+and handover conditions using campaign defaults alone. A paused campaign may retain missing
+values. Block activation and defer provisioning of that script until every referenced token,
+including `{{firstName}}` when used, has a nonblank default. Unused declarations do not block
+activation. Keep the original templates editable. Preserve existing transfer routing rules.
+
+**Technical choices.** The [agent workflow](2026-11-18-inbound-routing-and-agents.md#in-003-dedicated-inbound-agents-and-asynchronous-provisioning)
+records incomplete drafts as `DRAFT`. A complete save schedules a new revision. Store
+the applied revision separately and snapshot the call's transfer settings at routing.
+The [API handoff](../../apps/api/docs/api/universal-campaign-script.md#inbound-agents)
+documents both routing presets. See [CALL-031](2026-11-18-campaigns-and-calling.md#call-031-start-fresh-with-universal-scripts)
+for local verification. Live provisioning and deployment remain unverified.

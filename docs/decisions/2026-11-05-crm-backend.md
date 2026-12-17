@@ -46,7 +46,7 @@ Accepted entries retain their original approval status; that status is not a cla
 | CRM-007 | Accepted · Product choice | Save the disposition and outbox event together. Retry delivery to CRM independently. | A CRM write failure should not cause a call outcome save to fail. History is eventually consistent and the oldest pending event is monitored. | [Integration guidelines](../../apps/api/docs/guidelines/integrations-background.md#workflow-ordering-and-database-coordination) |
 | CRM-008 | Accepted · Plan default | Adopt additive Liquibase migrations in the customer persistence unit, with the bundled CAEN Rev. 3 and NAICS US 2022 datasets. | This places CRM and calling writes in one transaction boundary and preserves classification versions and string codes. | [Customer persistence config](../../apps/api/src/main/java/com/nexcall/monolith/config/jpa/CustomerJpaConfig.java), [Catalog data](../../apps/web/modules/settings/assets/industry-classifiers/catalog.json) |
 | CRM-009 | Superseded by [CRM-022](#crm-022--api-simplification-backlog) · Plan default | Validate and scan attachments before private Azure Blob upload, then commit metadata with the immutable update. | Users receive a successful update once its attachments are available. Failed uploads and interrupted writes need cleanup. | [CRM attachment contract](../../apps/web/docs/crm-phase-1-backend-handoff.md#update-and-attachment-endpoints) |
-| CRM-010 | Accepted · Plan default | Bind preview tokens and idempotency keys to their authorized scope. Recheck selection at import and serialize task changes with outbound activation. | Exact retries return the same result, archived contacts stay out of the queue, and a bulk removal cannot race a call start. | [Campaign import contract](../../apps/web/docs/campaign-call-task-imports.md) |
+| CRM-010 | Accepted · Plan default · Extended by [CALL-032](2026-11-18-campaigns-and-calling.md#call-032-campaign-task-import-review) | Bind preview tokens and idempotency keys to their authorized scope. Recheck selection at import and serialize task changes with outbound activation. | Exact retries return the same result, archived contacts stay out of the queue, and a bulk removal cannot race a call start. | [Campaign import contract](../../apps/web/docs/campaign-call-task-imports.md) |
 
 ### CRM-013 · Adopt the customer schema baseline
 
@@ -58,6 +58,10 @@ Accepted entries retain their original approval status; that status is not a cla
 - **Reference** [Customer baseline](../../apps/api/src/main/resources/db/changelog/000-customers-baseline.xml), [Customer persistence configuration](../../apps/api/src/main/java/com/nexcall/monolith/config/jpa/CustomerJpaConfig.java)
 
 ### CRM-014 · Persist campaign request receipts and use single-use CSV previews
+
+**2026-12-17 update.** [CALL-032](2026-11-18-campaigns-and-calling.md#call-032-campaign-task-import-review) replaces single-use CSV previews with editable
+CSV and CRM sessions. Successful commits still consume the session. A campaign refresh
+retains the session and requires a new confirmation. Implemented locally, deployment pending.
 
 - **Decision date** 2026-11-05
 - **Recorded at** `2026-11-05T14:46:25Z` UTC
@@ -111,6 +115,10 @@ Accepted entries retain their original approval status; that status is not a cla
 
 ### CRM-023 · Preserve import receipts through typed binding
 
+**2026-12-17 update.** [CALL-032](2026-11-18-campaigns-and-calling.md#call-032-campaign-task-import-review) retains exact receipt replay for earlier
+requests. New commits identify the review revision and selection. Implemented locally,
+deployment pending.
+
 - **Decision date** 2026-11-05
 - **Recorded at** `2026-11-05T17:19:13Z` UTC
 - **Status** Implemented · Technical default
@@ -119,6 +127,12 @@ Accepted entries retain their original approval status; that status is not a cla
 - **Reference** [Contact rule binding](../../apps/api/src/main/java/com/nexcall/monolith/modules/customers/crm/CrmContactRules.java), [Import receipt regression](../../apps/api/src/test/java/com/nexcall/monolith/modules/customers/services/CampaignTaskOperationsTest.java)
 
 ### CRM-024 · Batch contact locks and recheck selection
+
+**2026-12-17 update.** [CALL-032](2026-11-18-campaigns-and-calling.md#call-032-campaign-task-import-review) supersedes picker predicate reapplication for
+reviewed imports. Freeze the preview population and selected IDs. Recheck live tenant
+eligibility and compare the reviewed data under contact locks. Changed contacts return
+for review even if they stopped matching the original search. Implemented locally,
+deployment pending.
 
 - **Decision date** 2026-11-05
 - **Recorded at** `2026-11-05T17:19:13Z` UTC

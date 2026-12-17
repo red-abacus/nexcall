@@ -447,6 +447,52 @@ passed with 1,407 tests passing and the optional Vapi voice catalog live test sk
 A separate run of 79 campaign and migration checks passed, including the additional HTTP
 test for an incomplete inbound draft. No production migration or live provider action was performed.
 
+### CALL-032 Campaign task import review
+
+**2026-12-17 · Explicit user decisions and agreed requirements · Implemented in the API checkout.
+Local API verification passed. Deployment and web integration pending.**
+
+The user reviewed `campaign-task-import-backend-handoff.md` on 17 December 2026, confirmed
+the import behavior in discussion and requested preservation of edits and selections.
+The [API plan](../../apps/api/docs/superpowers/plans/2026-12-17-campaign-task-imports.md)
+records the implementation steps.
+The [web handoff](../../apps/api/docs/api/campaign-task-import-web-handoff.md) documents
+the replacement for direct imports. The dedicated Collections file format is unchanged.
+
+- Preserve the [CALL-030](#call-030-one-script-per-campaign) distinction between contact
+  columns and explicit overrides. Match custom headers exactly, including case.
+  In the [sample CSV](../../apps/web/output/csv/turbocampania-100-contacts.csv), `firstName`
+  supplies contact data even when the campaign declares that key.
+- Check CRM identity when available and overlapping normalized phone numbers for live
+  tasks in the campaign. Manual entry, CSV and CRM use the same phone comparison.
+- Mark a structurally valid row Missing only when a field referenced in the opening,
+  instructions or handover conditions remains unresolved after inheritance. This supersedes
+  the handoff's all-declarations rule. An unused blank field has no effect on review status,
+  import or dialing. A missing required value allows import but blocks dialing until resolved.
+- Allow review and import while the campaign is active. Eligible tasks enter the normal
+  calling queue on commit. Existing calling restrictions still apply.
+- Process up to 500 selected rows synchronously and larger selections as background
+  jobs. This threshold is provisional pending production experience.
+- A script or default change refreshes the whole session and requires confirmation before
+  any tasks are created. Retain row IDs, overrides and selected IDs even when a row changes
+  filter membership. Refresh changed CRM contacts for a separate review with their edits
+  and selection. Import remaining valid, unchanged contacts. Skip ineligible or duplicate
+  contacts with reasons. The original query defines the preview population.
+
+**Technical choices.** [Migration 054](../../apps/api/src/main/resources/db/changelog/054-import-reviews.sql)
+stores scoped review rows for 30 minutes and jobs in MySQL. The API freezes a filter selection
+at submission. A new revision and request ID confirm refreshed rows, including a compact
+`preserved` selection option. CRM changes are compared on the reviewed contact and account
+fields. Changes to notes alone do not trigger another review. The worker rechecks the submitting
+administrator and locks the review, CRM contacts and campaign. Task creation and final results
+commit together. Progress is provisional. Results and scoped receipts outlive the review.
+[API integration tests](../../apps/api/src/test/java/com/nexcall/monolith/modules/customers/services/CampaignImportMySqlTest.java)
+exercise the two confirmation paths. On 17 December the Gradle test and bootJar tasks
+passed with MySQL 8.4. The live Vapi catalogue test was skipped. A separate local check
+imported the supplied 100-contact CSV and verified paging and search for 10,000 tasks.
+This extends CRM-010, CRM-014 and CRM-023 and changes
+query revalidation in CRM-024 in the [CRM record](2026-11-05-crm-backend.md).
+
 ### DASH-001 Collections dashboard reports both call directions
 
 **2026-11-26 · Explicit user decision · Pushed to API master in `eefc8d6`.** Collections campaigns can receive calls back from previous recipients. Count a callback from a recipient as inbound, and every actual NexCall dial as outbound, including a dial returning a missed callback. Selecting a Collections campaign shows both sections with the default all-directions filter, including a section with zero calls. This amends the single-direction campaign rule in the November 25 dashboard handoff. The web rollout is pending.

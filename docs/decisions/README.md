@@ -6,6 +6,8 @@ contracts. Both link back here for current decision status.
 
 ## Records
 
+- [CALL-032 Campaign task import review](2026-11-18-campaigns-and-calling.md#call-032-campaign-task-import-review) records the API implementation of CSV and CRM review, preserved edits and selections, active campaign imports, duplicate checks and the provisional 500-row threshold. Deployment is pending.
+
 - [CALL-031 Start fresh with universal scripts](2026-11-18-campaigns-and-calling.md#call-031-start-fresh-with-universal-scripts) records the API reset flag and recreation of all 16 protected presets. Deployment is pending.
 
 - [AGENT-015 Inbound script defaults](2026-11-22-shared-agent-configuration.md#agent-015-inbound-script-defaults) allows incomplete paused drafts and requires campaign defaults for every used token before activation and provisioning in the API checkout.

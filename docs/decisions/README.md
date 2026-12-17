@@ -6,6 +6,10 @@ contracts. Both link back here for current decision status.
 
 ## Records
 
+- [PLAT-011 Preserve inbound SIP identities](2026-11-18-platform-and-delivery.md#plat-011-preserve-inbound-sip-identities) keeps the original production namespace across the Callvia move. Implemented locally, deployment pending. Update active callbacks at cutover and [review inbound agents before cleanup](../../apps/api/docs/superpowers/plans/2026-12-17-callvia-domain.md#before-the-full-cleanup).
+
+- [PLAT-010 Move web and API to Callvia](2026-11-18-platform-and-delivery.md#plat-010-move-web-and-api-to-callvia) records the direct cutover without overlap or redirects. Web and API changes are implemented locally. The user handles external settings. Deployment is pending.
+
 - [CALL-032 Campaign task import review](2026-11-18-campaigns-and-calling.md#call-032-campaign-task-import-review) records the API implementation of CSV and CRM review, preserved edits and selections, active campaign imports, duplicate checks and the provisional 500-row threshold. Deployment is pending.
 
 - [CALL-031 Start fresh with universal scripts](2026-11-18-campaigns-and-calling.md#call-031-start-fresh-with-universal-scripts) records the API reset flag and recreation of all 16 protected presets. Deployment is pending.

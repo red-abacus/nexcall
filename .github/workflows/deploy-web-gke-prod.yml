@@ -10,7 +10,7 @@ permissions:
 env:
   APP_NAME: nexcall-ui
   APP_PATH: apps/web
-  APP_BASE_URL: ${{ vars.WEB_APP_BASE_URL || 'nexcall.abac.software' }}
+  APP_BASE_URL: ${{ vars.WEB_APP_BASE_URL || 'platform.callvia.app' }}
   HELM_CHART_PATH: apps/web/deploy/helm/nexcall-ui
   HELM_VALUES_FILE: apps/web/deploy/helm/nexcall-ui/values.prod.yaml
   WIF_PROVIDER: projects/230090696757/locations/global/workloadIdentityPools/github-actions-pool/providers/github-provider

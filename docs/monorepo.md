@@ -76,7 +76,19 @@ The root [web](../.github/workflows/deploy-web-gke-prod.yml) and [API](../.githu
 
 For the parent workflows, configure `SUBMODULES_READ_TOKEN` with read access to the parent and all three application repositories. The parent's default GitHub token does not provide cross-repository access. Checkout handles the SSH submodule URLs using that token. Also configure Google Workload Identity trust for the parent repository, existing deployment secrets, and the `non-prod` GitHub environment before dispatching.
 
-Parent workflows use separate `WEB_APP_BASE_URL` and `API_APP_BASE_URL` variables. App repository workflows retain their original variables and push triggers. Deployment documentation inside each app describes that app's standalone repository; root workflow paths and variables are described here. No workflow was dispatched during conversion.
+Each workflow passes a bare hostname to Helm as `app.baseUrl`. Check repository and `non-prod` environment overrides before deploying.
+
+| Service | Parent variable | App repository variable | Hostname |
+|---|---|---|---|
+| Web | `WEB_APP_BASE_URL` | `APP_BASE_URL` | `platform.callvia.app` |
+| API | `API_APP_BASE_URL` | `APP_BASE_URL` | `api.platform.callvia.app` |
+
+Both web workflows default to the hostname above. Both API workflows require the variable.
+The Angular build embeds the API origin. The API production values set the UI origin for
+account emails and browser access. Changing GitHub variables alone does not update those values.
+Follow the [direct cutover checklist](../apps/api/docs/superpowers/plans/2026-12-17-callvia-domain.md#manual-cutover-checklist)
+for external settings and calling checks. Use the standalone API workflow for this move because
+the parent workflow omits some inbound and Vapi settings.
 
 Both API deployment workflows read the GCS project, bucket names, and service account emails from the API chart's [production values](../apps/api/deploy/helm/nexcall-api/values.prod.yaml). Follow the [API GCS setup](../apps/api/docs/deployment-gke.md#google-cloud-storage) to provision the private buckets and bind access to the API pod's Kubernetes service account.
 

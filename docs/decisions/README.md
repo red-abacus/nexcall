@@ -6,13 +6,17 @@ contracts. Both link back here for current decision status.
 
 ## Records
 
+- [PLAT-021 Direct two-pod upgrade](2026-12-18-api-scaling.md#plat-021-direct-two-pod-upgrade)
+  removes the installed replica prerequisite and retains manual standalone
+  recovery. Verified locally, deployment pending.
+
 - [PLAT-020 Incoming call eligibility](2026-12-18-api-scaling.md#plat-020-incoming-call-eligibility)
   requires active tenant and campaign membership for dialing and an incoming
   subscription for socket availability. Implemented locally, deployment pending.
 
 - [PLAT-019 API release review](2026-12-18-api-scaling.md#plat-019-api-release-review)
   records the retired notification POSTs, bounded operator presence lookups,
-  dedicated renewals and guarded API rollout. Tested locally, deployment pending.
+  dedicated renewals and the original rollout prerequisite superseded by PLAT-021.
 
 - [PLAT-018 Local API implementation](2026-12-18-api-scaling.md#plat-018-local-api-implementation)
   records two-replica production values, Hazelcast notifications and removal of

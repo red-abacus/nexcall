@@ -8,6 +8,7 @@ sets the replica target. [PLAT-016](#plat-016-release-without-live-listening) de
 [PLAT-017](#plat-017-two-pod-trial-in-unused-production) sets the infrastructure
 constraints and moves operational checks to after deployment.
 [PLAT-018](#plat-018-local-api-implementation) records the subsequent API work.
+[PLAT-021](#plat-021-direct-two-pod-upgrade) sets the current release procedure.
 
 ### PLAT-012 Coordinate scheduled work and budget API capacity
 
@@ -156,8 +157,9 @@ and exclusion of live listening remain in effect.
 **Technical proposal** Use the existing Community Edition with private discovery,
 one shared topic and renewable presence. Defer mutual TLS for this trial. No
 paid security features, service mesh, policy enablement, node recreation or managed
-database cutover are included. Deploy a compatible one-pod fallback, enable
-discovery at one replica and then change only the replica count to two. Validate memory, surge placement, peer reachability,
+database cutover are included. The original proposal staged standalone, discovery
+and scale-out separately. [PLAT-021](#plat-021-direct-two-pod-upgrade) replaces
+that sequence. Validate memory, surge placement, peer reachability,
 delivery, jobs and recordings in the unused deployment with controlled traffic.
 
 **Consequences** Other workloads may reach the member port. Discovery does not
@@ -194,9 +196,8 @@ loss. This is separate from the deferred member transport protections.
 **Operational consequence** [Production values](../../apps/api/deploy/helm/nexcall-api/values.prod.yaml)
 now request two pods with 2048 MiB each, a 2560 MiB memory limit and 1152 MiB heap cap.
 The [API-local workflow](../../apps/api/.github/workflows/deploy-gke-prod.yml)
-allows manual standalone bootstrap. [PLAT-019](#plat-019-api-release-review) now guards routine releases.
-Follow the [staged upgrades](../../apps/api/docs/deployment-gke.md#first-two-pod-release)
-to separate the member configuration change from the scale-out. The parent
+allows manual standalone recovery. [PLAT-019](#plat-019-api-release-review) introduced
+a staged rollout requirement, superseded by [PLAT-021](#plat-021-direct-two-pod-upgrade). The parent
 workflow and pinned gitlink are unchanged. The existing MySQL instance and
 PLAT-017 constraints remain.
 
@@ -236,11 +237,10 @@ pod may leave stale presence for up to one lease. Monitor timeouts and renewal
 duration under load. [PLAT-020](#plat-020-incoming-call-eligibility) narrows which sessions count as available.
 
 **Release control.** The [API workflow](../../apps/api/.github/workflows/deploy-gke-prod.yml)
-serializes its runs. Except for an explicit manual standalone start, it checks
-the installed Helm release before changing cluster resources. The release must
-be deployed with two replicas and discovery enabled. Rolling back to one blocks
-routine deployment again. The parent manual workflow and direct Helm commands
-remain outside this guard. Follow the [staged release](../../apps/api/docs/deployment-gke.md#first-two-pod-release).
+serializes its runs. Originally, routine runs required an installed Helm release
+with deployed status, two replicas and discovery enabled. Only manual standalone
+runs bypassed the check in this workflow. [PLAT-021](#plat-021-direct-two-pod-upgrade)
+supersedes that prerequisite and keeps serialization.
 
 Source and evidence include the owner's release-review annotations and subsequent
 instruction to implement the fixes, the [local checks](../../apps/api/docs/superpowers/plans/2026-12-18-api-scaling.md#local-evidence-on-2026-12-18)
@@ -275,3 +275,23 @@ shares the membership check across routing and delivery.
 tracks accepted subscription IDs locally and uses a fresh lease on resubscription.
 The [API plan](../../apps/api/docs/superpowers/plans/2026-12-18-api-scaling.md#local-evidence-on-2026-12-18)
 records local verification. GKE and live provider verification remain pending.
+
+### PLAT-021 Direct two-pod upgrade
+
+**2026-12-18 · Explicit owner decision · Implemented and verified locally, deployment pending.**
+The owner requested removal of the [PLAT-019](#plat-019-api-release-review)
+prerequisite after it blocked the first automatic upgrade. The read-only Helm
+check showed revision 82 deployed with one replica and no discovery setting.
+
+The [API workflow](../../apps/api/.github/workflows/deploy-gke-prod.yml) now applies
+two replicas with discovery in one normal upgrade, including after a rollback
+to one replica. This replaces the staged rollout proposed in PLAT-017. Manual
+standalone recovery remains available. The next normal deployment restores the
+two-pod target. Workflow serialization, Helm waiting and automatic rollback,
+rollout verification and Helm tests remain in place.
+
+Local checks rendered both workflow modes and passed the [scaling checks](../../apps/api/tools/check-scaling.sh).
+The [release guide](../../apps/api/docs/deployment-gke.md#first-two-pod-release)
+and [execution plan](../../apps/api/docs/superpowers/plans/2026-12-18-api-scaling.md#4-deploy-two-replicas)
+cover recovery and post-deployment validation. Actual placement, discovery and
+cross-pod delivery in GKE remain unverified.

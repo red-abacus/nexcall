@@ -38,6 +38,8 @@ Keep secrets server-side. The July deployment plan's temporary Hibernate `update
 superseded for the customer/users schemas by Liquibase and validation. Do not treat old branch,
 host or framework values in a plan as current configuration or proof of a live deployment.
 See [PLAT-010](#plat-010-move-web-and-api-to-callvia) for the replacement public hostnames.
+See [PLAT-012](2026-12-18-api-scaling.md#plat-012-coordinate-scheduled-work-and-budget-api-capacity)
+for the API rollout policy and database capacity controls.
 
 Sources: [API deployment plan](../../apps/api/docs/superpowers/plans/2026-07-23-github-actions-kubernetes-deployment.md),
 [web deployment plan](../../apps/web/docs/plans/2026-07-26-nexcall-ui-gke-deployment.md),

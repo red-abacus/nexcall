@@ -139,6 +139,8 @@ within one transaction while retaining distinct committed stages and per-session
 Send no credentials or scripts. Events are best-effort refresh hints; subscribe then load REST,
 and reload after reconnect. The process-local broker supports the current single-replica setup;
 shared transport/fan-out is required before relying on this channel across replicas.
+[PLAT-018](2026-12-18-api-scaling.md#plat-018-local-api-implementation)
+adds Hazelcast delivery before local filtering in the API checkout. Deployment remains pending.
 
 Sources: [completed WebSocket plan](../../apps/api/docs/superpowers/plans/2026-11-18-inbound-provisioning-websockets.md),
 [event contract](../../apps/api/docs/inbound-agents-api.md#provisioning-updates-over-websocket),
@@ -156,6 +158,8 @@ IN-002; it does not authorize changing Collections routing, availability or disp
 Source: the user's inbound simplification request and subsequent backend-only plan approval in
 this chat. NexCall returns rejection through the shared signed webhook, as recorded in IN-010.
 A shared Collections/Cold Calling number still uses campaign attribution before applying the rule.
+The later [PLAT-020](2026-12-18-api-scaling.md#plat-020-incoming-call-eligibility)
+refines operator eligibility for Collections in the API checkout.
 
 ### IN-009 Share outbound numbers within one tenant
 

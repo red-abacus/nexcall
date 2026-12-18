@@ -313,6 +313,12 @@ duration in the interaction list. History retains the latest accepted provider v
 
 ### CALL-021 Expose recording availability on outbound campaign task rows
 
+**2026-12-18 scope update** [PLAT-016](2026-12-18-api-scaling.md#plat-016-release-without-live-listening)
+supersedes the active-call Listen action for the next release. Completed recording playback
+remains available. [PLAT-018](2026-12-18-api-scaling.md#plat-018-local-api-implementation)
+implements the API restriction locally. The web change remains pending.
+The behavior below describes the earlier implementation.
+
 **Source and date** — User report and production investigation, 2026-11-25. The user prioritizes future outbound calls.
 The task list requires a flag on each phone entry. The API exposed availability on attempt history
 but omitted it from the task list, and confirmation alone did not trigger its socket refresh.

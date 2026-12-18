@@ -6,6 +6,33 @@ contracts. Both link back here for current decision status.
 
 ## Records
 
+- [PLAT-020 Incoming call eligibility](2026-12-18-api-scaling.md#plat-020-incoming-call-eligibility)
+  requires active tenant and campaign membership for dialing and an incoming
+  subscription for socket availability. Implemented locally, deployment pending.
+
+- [PLAT-019 API release review](2026-12-18-api-scaling.md#plat-019-api-release-review)
+  records the retired notification POSTs, bounded operator presence lookups,
+  dedicated renewals and guarded API rollout. Tested locally, deployment pending.
+
+- [PLAT-018 Local API implementation](2026-12-18-api-scaling.md#plat-018-local-api-implementation)
+  records two-replica production values, Hazelcast notifications and removal of
+  live monitoring from the API. The GKE pool can grow from three to six nodes
+  for surge capacity. No deployment or client changes.
+
+- [PLAT-017 Two-pod trial in unused production](2026-12-18-api-scaling.md#plat-017-two-pod-trial-in-unused-production)
+  retains Community Edition and the current MySQL pod. Network changes and managed
+  MySQL are deferred. The [execution plan](../../apps/api/docs/superpowers/plans/2026-12-18-api-scaling.md)
+  moves operational validation to after deployment. The rollout is pending.
+
+- [PLAT-016 Release without live listening](2026-12-18-api-scaling.md#plat-016-release-without-live-listening)
+  keeps the [PLAT-015 two-pod target](2026-12-18-api-scaling.md#plat-015-two-production-api-pods-with-hazelcast),
+  Hazelcast, direct calling and recording. Live monitoring is deferred. PLAT-018 implements
+  local WebSocket delivery from shared events. Managed MySQL remains deferred.
+  Production was observed at one API pod.
+- [PLAT-012 through PLAT-014 API scaling](2026-12-18-api-scaling.md) cover local scheduler locks,
+  rollout and connection budgets, WebSocket design choices and deferred reconnect, partition
+  and SockJS work.
+
 - [PLAT-011 Preserve inbound SIP identities](2026-11-18-platform-and-delivery.md#plat-011-preserve-inbound-sip-identities) keeps the original production namespace across the Callvia move. Implemented locally, deployment pending. Update active callbacks at cutover and [review inbound agents before cleanup](../../apps/api/docs/superpowers/plans/2026-12-17-callvia-domain.md#before-the-full-cleanup).
 
 - [PLAT-010 Move web and API to Callvia](2026-11-18-platform-and-delivery.md#plat-010-move-web-and-api-to-callvia) records the direct cutover without overlap or redirects. Web and API changes are implemented locally. The user handles external settings. Deployment is pending.
